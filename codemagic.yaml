@@ -7,6 +7,12 @@ workflows:
       xcode: latest
     scripts:
       - name: Build with Xcode
-        script: xcodebuild -project Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj -target Gesture-Recognition-101-CoreML-ARKit -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath ./build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+        script: xcodebuild -project Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj -target Gesture-Recognition-101-CoreML-ARKit -configuration Release -sdk iphoneos -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+      - name: Collect app
+        script: |
+          APP=$(find /Users/builder/Library/Developer/Xcode/DerivedData -type d -name "*.app" -path "*Release-iphoneos*" | head -1)
+          echo "APP=$APP"
+          mkdir -p /Users/builder/build/Products
+          cp -r "$APP" /Users/builder/build/Products/
     artifacts:
-      - build/Build/Products/Release-iphoneos/*.app
+      - /Users/builder/build/Products/*.app
