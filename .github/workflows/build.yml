@@ -1,0 +1,36 @@
+name: iOS Build
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ldid
+        run: brew install ldid
+
+      - name: Build with Xcode
+        run: |
+          cd Gesture-Recognition-101-CoreML-ARKit
+          xcodebuild -project Gesture-Recognition-101-CoreML-ARKit.xcodeproj \
+            -target Gesture-Recognition-101-CoreML-ARKit \
+            -configuration Release -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Fakesign and package
+        run: |
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -type d -name "*.app" -path "*iphoneos*" | head -1)
+          echo "APP=$APP"
+          ldid -S "$APP"/*
+          cd "$(dirname "$APP")"
+          zip -r "$GITHUB_WORKSPACE/gesture-app.zip" "$(basename "$APP")"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gesture-app
+          path: gesture-app.zip
