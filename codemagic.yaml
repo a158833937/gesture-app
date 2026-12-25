@@ -1,0 +1,12 @@
+workflows:
+  ios-build:
+    name: iOS Build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build with Xcode
+        script: xcodebuild -project Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj -target Gesture-Recognition-101-CoreML-ARKit -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath ./build CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+    artifacts:
+      - build/Build/Products/Release-iphoneos/*.app
