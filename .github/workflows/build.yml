@@ -13,13 +13,11 @@ jobs:
       - name: Install ldid
         run: brew install ldid
 
+      - name: List project files
+        run: ls -la Gesture-Recognition-101-CoreML-ARKit/ && find . -name "*.xcodeproj"
+
       - name: Build with Xcode
-        run: |
-          xcodebuild -project Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj \
-            -target Gesture-Recognition-101-CoreML-ARKit \
-            -configuration Release -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
+        run: xcodebuild -project "Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj" -target "Gesture-Recognition-101-CoreML-ARKit" -configuration Release -sdk iphoneos -destination "generic/platform=iOS" CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" build
 
       - name: Fakesign and package
         run: |
