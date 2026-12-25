@@ -15,8 +15,7 @@ jobs:
 
       - name: Build with Xcode
         run: |
-          cd Gesture-Recognition-101-CoreML-ARKit
-          xcodebuild -project Gesture-Recognition-101-CoreML-ARKit.xcodeproj \
+          xcodebuild -project Gesture-Recognition-101-CoreML-ARKit/Gesture-Recognition-101-CoreML-ARKit.xcodeproj \
             -target Gesture-Recognition-101-CoreML-ARKit \
             -configuration Release -sdk iphoneos \
             -destination "generic/platform=iOS" \
